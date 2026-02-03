@@ -1,0 +1,19 @@
+{
+  "name": "snapshot-demo",
+  "description": "Volume snapshot demo with Cloudflare Containers",
+  "private": true,
+  "scripts": {
+    "cf-typegen": "wrangler types",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "start": "wrangler dev"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "0.0.30"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "typescript": "5.9.3",
+    "wrangler": "^4.61.1"
+  }
+}

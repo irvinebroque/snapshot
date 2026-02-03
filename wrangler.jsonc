@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snapshot",
+  "account_id": "d0993424a8581ca2137e799fe64cc492",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  "r2_buckets": [
+    {
+      "bucket_name": "snapshot-demo",
+      "binding": "SNAPSHOTS"
+    }
+  ],
+
+  "containers": [
+    {
+      "class_name": "MyContainer",
+      "image": "./Dockerfile",
+      "max_instances": 5,
+      "instance_type": "standard-3"
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "MyContainer",
+        "name": "MY_CONTAINER"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "new_sqlite_classes": ["MyContainer"],
+      "tag": "v1"
+    }
+  ],
+
+  "upload_source_maps": true
+}
